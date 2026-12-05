@@ -119,7 +119,8 @@ def register():
         username=request.form.get("username","").strip()
         email=request.form.get("email","").strip()
         password=request.form.get("password","")
-        if len(username)<3 or len(password)<8:
+        #if len(username)<3 or len(password)<8:
+        if len(username)<3 or len(password)<15 or password.lower() in {"123456789012345", "passwordpassword", "qwertyuiopasdfgh"}:
             flash("Username or password does not meet requirements."); return redirect("/register")
         try:
             cur=db().execute("INSERT INTO users(username,email,password_hash) VALUES(?,?,?)",
