@@ -1,0 +1,56 @@
+name: Security Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  security-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install bandit semgrep pip-audit
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run security agent
+        run: |
+          python -m security_agent review --repo . --event "$GITHUB_EVENT_PATH" --output-dir security_reports
+
+      - name: Upload security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: security_reports/
+
+      - name: Write job summary
+        if: always()
+        run: |
+          f="security_reports/pr-${{ github.event.pull_request.number }}-summary.md"
+          if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Post or update PR comment
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          n="${{ github.event.pull_request.number }}"
+          f="security_reports/pr-$n-summary.md"
+          if [ ! -f "$f" ]; then echo "No summary report produced."; exit 0; fi
+          gh pr comment "$n" --body-file "$f" --edit-last --create-if-none
