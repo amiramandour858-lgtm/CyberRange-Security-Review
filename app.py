@@ -396,3 +396,7 @@ def api_team_activity(tid):
       submissions.is_correct,submissions.submitted_at FROM submissions JOIN users
       ON users.id=submissions.user_id WHERE submissions.team_id=? ORDER BY submissions.id DESC""",(tid,)).fetchall()
     return jsonify([dict(r) for r in rows])
+
+if __name__=="__main__":
+    with app.app_context(): setup()
+    app.run(host="127.0.0.1",port=5001,debug=True)
