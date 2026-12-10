@@ -384,14 +384,15 @@ def api_challenge(cid):
     })
 
 
+
 @app.route("/api/team/<int:tid>/activity")
 @login_required
 def api_team_activity(tid):
-    rows=db().execute("""SELECT submissions.id,users.username,submissions.submitted_flag,
+    member=db().execute("SELECT 1 FROM members WHERE team_id=? AND user_id=?",
+                        (tid,session["user_id"])).fetchone()
+    if not member and session.get("role") not in ("admin","author"):
+        abort(403)
+    rows=db().execute("""SELECT submissions.id,users.username,
       submissions.is_correct,submissions.submitted_at FROM submissions JOIN users
       ON users.id=submissions.user_id WHERE submissions.team_id=? ORDER BY submissions.id DESC""",(tid,)).fetchall()
     return jsonify([dict(r) for r in rows])
-
-if __name__=="__main__":
-    with app.app_context(): setup()
-    app.run(host="127.0.0.1",port=5001,debug=True)
