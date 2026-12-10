@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "description": "Human-approved false-positive decisions for the CyberRange security review agent. Entries are written only by `python -m security_agent record-fp`, which requires --approved-by and --reason. The agent never adds one on its own.",
+  "entries": [
+    {
+      "fingerprint": "b19dcae2af688f82",
+      "path": "tests/*",
+      "family": "assert-use",
+      "scope": "glob",
+      "reason": "pytest assertions in test files are expected scaffolding, not runtime checks",
+      "approved_by": "Demo Reviewer (walkthrough only)",
+      "approved_at": "2026-12-06T19:07:40Z",
+      "ticket": "",
+      "expires_at": "2027-06-30",
+      "rule_ids": [],
+      "finding_id_at_decision": "CR-013"
+    }
+  ]
+}

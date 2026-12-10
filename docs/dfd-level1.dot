@@ -1,0 +1,63 @@
+digraph DFD {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.45; ranksep=0.9; compound=true;
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+
+  subgraph cluster_tb1 { label="Trust Boundary 1: Internet / user browsers (untrusted)"; style="dashed"; color="#c0392b"; fontcolor="#c0392b"; fontsize=12;
+    player [label="EE1 Player\n(registered user)", shape=box];
+    anon   [label="EE2 Anonymous visitor\n/ attacker", shape=box];
+    author [label="EE3 Challenge author", shape=box];
+    admin  [label="EE4 Administrator", shape=box];
+    cookie [label="DS3 Session cookie\n(signed, client side)", shape=cylinder, style=filled, fillcolor="#fdebd0"];
+  }
+
+  subgraph cluster_tb2 { label="Trust Boundary 2: Flask app process (app.py, 127.0.0.1:5001)"; style="dashed"; color="#2471a3"; fontcolor="#2471a3"; fontsize=12;
+    p1 [label="P1 Authentication\n& session\n/register /login /logout /profile", shape=ellipse];
+    p2 [label="P2 Browse & search\n/dashboard /competition /challenge\n/search /leaderboard", shape=ellipse];
+    p3 [label="P3 Flag submission\n& scoring\n/submit/<id>", shape=ellipse];
+    p4 [label="P4 Team management\n/team/<id> /team/join", shape=ellipse];
+    p5 [label="P5 Challenge management\n/manage /manage/new\n/manage/announcement", shape=ellipse];
+    p6 [label="P6 JSON API\n/api/me /api/challenge/<id>\n/api/team/<id>/activity", shape=ellipse];
+    p7 [label="P7 File delivery\n/challenge-file/<path>", shape=ellipse];
+  }
+
+  subgraph cluster_tb3 { label="Trust Boundary 3: Host storage (local disk)"; style="dashed"; color="#1e8449"; fontcolor="#1e8449"; fontsize=12;
+    db   [label="DS1 SQLite database\ninstance/cyberrange.sqlite\nusers, teams, members, competitions,\nchallenges, submissions, solves,\nannouncements", shape=cylinder, style=filled, fillcolor="#d6eaf8"];
+    files [label="DS2 Upload folder\ninstance/uploads", shape=cylinder, style=filled, fillcolor="#d5f5e3"];
+  }
+
+  subgraph cluster_tb4 { label="Trust Boundary 4: Source control / CI"; style="dashed"; color="#7d3c98"; fontcolor="#7d3c98"; fontsize=12;
+    gh [label="EE5 GitHub repo\n+ Actions runner (pytest)", shape=box];
+    dev [label="EE6 Team developers", shape=box];
+  }
+
+  anon -> p1 [label="F1 register/login\n(username, email, password)"];
+  player -> p1 [label="F2 login, profile update\n(email, role)"];
+  p1 -> cookie [label="F3 Set-Cookie session\n(user_id, role)"];
+  cookie -> p2 [label="F4 cookie on every request", style=dotted];
+  p1 -> db [label="F5 users insert/select/update", dir=both];
+
+  player -> p2 [label="F6 view competitions,\nsearch (q)"];
+  p2 -> db [label="F7 read challenges,\nannouncements, scores", dir=both];
+
+  player -> p3 [label="F8 flag guess"];
+  p3 -> db [label="F9 write submissions,\nsolves; read flag_hash", dir=both];
+
+  player -> p4 [label="F10 team id,\ninvite code"];
+  p4 -> db [label="F11 read/write\nteams, members", dir=both];
+
+  author -> p5 [label="F12 new challenge,\nflag, file, announcement"];
+  admin -> p5 [label="F13 manage"];
+  p5 -> db [label="F14 write challenges,\nannouncements"];
+  p5 -> files [label="F15 save uploaded file\n(original filename)"];
+
+  player -> p6 [label="F16 API calls"];
+  p6 -> db [label="F17 read users, challenges,\nsubmissions", dir=both];
+
+  player -> p7 [label="F18 download request\n(filename)"];
+  files -> p7 [label="F19 read file"];
+  p7 -> player [label="F20 file bytes"];
+
+  dev -> gh [label="F21 push / PR"];
+  gh -> dev [label="F22 CI result", style=dashed];
+}
