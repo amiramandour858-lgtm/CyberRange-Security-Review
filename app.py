@@ -306,8 +306,19 @@ def profile():
 @app.route("/challenge-file/<path:filename>")
 @login_required
 def challenge_file(filename):
-    path=os.path.join(app.config["UPLOAD_FOLDER"],filename)
-    if not os.path.exists(path): abort(404)
+    from werkzeug.utils import safe_join
+    upload_root=os.path.realpath(app.config["UPLOAD_FOLDER"])
+    # 1) the path must stay inside the uploads folder (safe_join returns None for ../ or absolute paths)
+    path=safe_join(upload_root,filename)
+    if path is None: abort(404)
+    path=os.path.realpath(path)
+    if os.path.commonpath([upload_root,path])!=upload_root or not os.path.isfile(path): abort(404)
+    # 2) only serve files that belong to a challenge the user is allowed to see
+    if session.get("role") in ("admin","author"):
+        allowed=db().execute("SELECT 1 FROM challenges WHERE file_name=?",(filename,)).fetchone()
+    else:
+        allowed=db().execute("SELECT 1 FROM challenges WHERE file_name=? AND is_published=1",(filename,)).fetchone()
+    if not allowed: abort(404)
     return send_file(path,as_attachment=True)
 
 @app.route("/search")
