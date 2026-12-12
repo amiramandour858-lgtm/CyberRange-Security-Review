@@ -325,8 +325,11 @@ def challenge_file(filename):
 @login_required
 def search():
     q=request.args.get("q","")
-    sql=f"SELECT id,title,category,points FROM challenges WHERE title LIKE '%{q}%' OR category LIKE '%{q}%'"
-    rows=db().execute(sql).fetchall()
+    like=f"%{q}%"
+    sql="SELECT id,title,category,points FROM challenges WHERE (title LIKE ? OR category LIKE ?)"
+    if session.get("role") not in ("admin","author"):
+        sql+=" AND is_published=1"   # players must not see unpublished challenges
+    rows=db().execute(sql,(like,like)).fetchall()
     return page("<h1>Search</h1><form><input name=q value='"+q+"'><button>Search</button></form><ul>"+
                 "".join(f"<li><a href=/challenge/{r['id']}>{r['title']}</a></li>" for r in rows)+"</ul>")
 
