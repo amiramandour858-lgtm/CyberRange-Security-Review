@@ -1,0 +1,18 @@
+Task 3 | Local regression record | Base 21d4a6c | 12 December 2026
+Scope: roster limited to members and admins. One team per account through /team/join.
+Local check only. No GitHub approval or merge claimed.
+Use an isolated test environment with requirements.txt, Bandit and a temporary SECRET_KEY.
+Before: original app.py plus the same ten tests, each with a temporary SQLite database.
+python -m pytest -q --tb=no tests/test_task3_access_control.py
+F.......F.                                                               [100%]
+=========================== short test summary info ============================
+FAILED tests/test_task3_access_control.py::test_non_member_cannot_view_other_teams_roster
+FAILED tests/test_task3_access_control.py::test_user_cannot_join_a_second_team
+2 failed, 8 passed in 9.69s
+
+After: current main snapshot plus team-only edits and the ten regression tests.
+python -m pytest -q -rs
+..............................................................           [100%]
+62 passed in 31.49s
+
+The two expected controls are denial of a non-member roster request and preservation of the original membership on a second join. Existing duplicate memberships are not migrated. Concurrent requests were not separately tested.
