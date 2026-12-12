@@ -1,4 +1,4 @@
-import os, sqlite3
+import os, sqlite3, re
 from functools import wraps
 from flask import Flask, g, request, session, redirect, url_for, flash, jsonify, abort, send_file, render_template_string, current_app
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -120,6 +120,9 @@ def register():
     if request.method == "POST":
         username=request.form.get("username","").strip()
         email=request.form.get("email","").strip()
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+           flash("Invalid email address.")
+           return redirect("/register")
         password=request.form.get("password","")
         #if len(username)<3 or len(password)<8:
         if len(username)<3 or len(password)<15 or password.lower() in {"123456789012345", "passwordpassword", "qwertyuiopasdfgh"}:
@@ -297,6 +300,9 @@ def join_team():
 def profile():
     if request.method=="POST":
         role=request.form.get("role"); email=request.form.get("email","")
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+           flash("Invalid email address.")
+           return redirect("/profile")
         if role: db().execute("UPDATE users SET role=? WHERE id=?",(role,session["user_id"]))
         db().execute("UPDATE users SET email=? WHERE id=?",(email,session["user_id"]))
         db().commit(); flash("Profile updated."); return redirect("/profile")
