@@ -298,17 +298,36 @@ def join_team():
 @app.route("/profile",methods=["GET","POST"])
 @login_required
 def profile():
-    if request.method=="POST":
-        role=request.form.get("role"); email=request.form.get("email","")
+    if request.method == "POST":
+        email = request.form.get("email", "").strip()
+
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-           flash("Invalid email address.")
-           return redirect("/profile")
-        if role: db().execute("UPDATE users SET role=? WHERE id=?",(role,session["user_id"]))
-        db().execute("UPDATE users SET email=? WHERE id=?",(email,session["user_id"]))
-        db().commit(); flash("Profile updated."); return redirect("/profile")
-    u=db().execute("SELECT * FROM users WHERE id=?",(session["user_id"],)).fetchone()
-    return page("""<h1>Profile</h1><form method=post><label>Email</label><input name=email value="{{u.email}}">
-      <p>Role: {{u.role}}</p><button>Save</button></form>""",u=u)
+            flash("Invalid email address.")
+            return redirect("/profile")
+
+        db().execute(
+            "UPDATE users SET email=? WHERE id=?",
+            (email, session["user_id"])
+        )
+        db().commit()
+
+        flash("Profile updated.")
+        return redirect("/profile")
+
+    u = db().execute(
+        "SELECT * FROM users WHERE id=?",
+        (session["user_id"],)
+    ).fetchone()
+
+    return page("""
+        <h1>Profile</h1>
+        <form method=post>
+            <label>Email</label>
+            <input name=email value="{{u.email}}">
+            <p>Role: {{u.role}}</p>
+            <button>Save</button>
+        </form>
+    """, u=u)
 
 @app.route("/challenge-file/<path:filename>")
 @login_required
