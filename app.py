@@ -278,11 +278,30 @@ def leaderboard(cid):
     return page("<h1>Leaderboard</h1><table><tr><th>Team</th><th>Score</th></tr>"+
                 "".join(f"<tr><td>{r['name']}</td><td>{r['score']}</td></tr>" for r in rows)+"</table>")
 
+def current_role():
+    row = db().execute("SELECT role FROM users WHERE id=?", (session["user_id"],)).fetchone()
+    return row["role"] if row else None
+
+def is_team_member(team_id, user_id):
+    row = db().execute(
+        "SELECT 1 FROM members WHERE team_id=? AND user_id=?", (team_id, user_id)
+    ).fetchone()
+    return row is not None
+
+def require_team_access(team_id):
+    """Object-level authorization: the caller must belong to team_id, or be an admin."""
+    if current_role() == "admin":
+        return
+    if not is_team_member(team_id, session["user_id"]):
+        abort(403)
+
+
 @app.route("/team/<int:team_id>")
 @login_required
 def team_detail(team_id):
     t=db().execute("SELECT * FROM teams WHERE id=?",(team_id,)).fetchone()
     if not t: abort(404)
+    require_team_access(team_id)
     members=db().execute("SELECT users.username,members.member_role FROM members JOIN users ON users.id=members.user_id WHERE members.team_id=?",(team_id,)).fetchall()
     return page("<h1>Team: "+t["name"]+"</h1><ul>"+"".join(f"<li>{m['username']} — {m['member_role']}</li>" for m in members)+"</ul><a href=/api/team/"+str(team_id)+"/activity>Activity API</a>")
 
@@ -292,6 +311,16 @@ def join_team():
     team_id=request.form.get("team_id",type=int); code=request.form.get("invite_code","")
     t=db().execute("SELECT * FROM teams WHERE id=?",(team_id,)).fetchone()
     if not t or t["invite_code"]!=code: flash("Invalid invite."); return redirect("/dashboard")
+    # Serialize the membership check and insert to prevent simultaneous joins.
+    db().execute("BEGIN IMMEDIATE")
+    existing = db().execute(
+        "SELECT 1 FROM members WHERE user_id=? AND team_id<>?",
+        (session["user_id"], team_id),
+    ).fetchone()
+    if existing:
+        db().rollback()
+        flash("You are already on a team. Leave it before joining another one.")
+        return redirect("/dashboard")
     db().execute("INSERT OR IGNORE INTO members(team_id,user_id) VALUES(?,?)",(team_id,session["user_id"]))
     db().commit(); return redirect(f"/team/{team_id}")
 
