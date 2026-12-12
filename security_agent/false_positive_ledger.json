@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Human-approved false-positive decisions for the CyberRange security review agent. Entries are written only by `python -m security_agent record-fp`, which requires --approved-by and --reason. The agent never adds one on its own.",
+  "entries": []
+}
