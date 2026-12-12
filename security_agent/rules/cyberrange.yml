@@ -1,0 +1,194 @@
+rules:
+  - id: cyberrange.sql-injection
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: >-
+      User-controlled input reaches a SQL execution sink. A request can change the query
+      itself, not just a value inside it.
+    metadata:
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      category: security
+      stride: T
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: request.args.get(...)
+              - pattern: request.form.get(...)
+              - pattern: request.values.get(...)
+              - pattern: request.args[...]
+              - pattern: request.form[...]
+              - pattern: request.values[...]
+              - pattern: request.json[...]
+              - pattern: request.get_json(...)
+    pattern-sanitizers:
+      - pattern: int(...)
+      - pattern: $X.get(..., type=int)
+    pattern-sinks:
+      - patterns:
+          - pattern: $CONN.execute($QUERY)
+          - focus-metavariable: $QUERY
+      - patterns:
+          - pattern: $CONN.executescript($QUERY)
+          - focus-metavariable: $QUERY
+
+  - id: cyberrange.path-traversal
+    patterns:
+      - pattern-either:
+          - pattern: open(os.path.join(...), ...)
+          - pattern: send_file(os.path.join(...), ...)
+          - pattern: send_from_directory(..., $NAME, ...)
+          - pattern: os.remove(os.path.join(...))
+      - pattern-not: open(os.path.join(..., "..."), ...)
+      - pattern-not: open(os.path.join(..., secure_filename(...)), ...)
+      - pattern-not: send_file(os.path.join(..., secure_filename(...)), ...)
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A path built with os.path.join is opened or served. If any part of it comes from the
+      request, `../` segments escape the intended folder.
+    metadata:
+      cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory"
+      category: security
+      stride: I
+
+  - id: cyberrange.path-traversal-assigned
+    patterns:
+      - pattern-inside: |
+          $PATH = os.path.join(...)
+          ...
+      - pattern-either:
+          - pattern: open($PATH, ...)
+          - pattern: send_file($PATH, ...)
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A path variable built with os.path.join is opened or served later in the same
+      function. If any part of it comes from the request, `../` escapes the upload folder.
+    metadata:
+      cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory"
+      category: security
+      stride: I
+
+  - id: cyberrange.xss-unsafe-html
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Request data is rendered into HTML without escaping, so the value becomes markup and
+      script in another user's browser.
+    metadata:
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation"
+      category: security
+      stride: T
+    pattern-sources:
+      - pattern-either:
+          - pattern: request.args.get(...)
+          - pattern: request.form.get(...)
+          - pattern: request.values.get(...)
+    pattern-sinks:
+      - pattern: page(...)
+      - pattern: render_template_string(...)
+      - pattern: Markup(...)
+
+  - id: cyberrange.hardcoded-secret
+    patterns:
+      - pattern-either:
+          - pattern: app.config[$KEY] = os.environ.get($ENV, "...")
+          - pattern: app.config[$KEY] = "..."
+          - pattern: app.config[$KEY] = '...'
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(secret|token|key|password|passwd|api).*
+    languages: [python]
+    severity: WARNING
+    message: >-
+      A secret-looking configuration value has a literal default or literal assignment, so
+      the credential is stored in the repository.
+    metadata:
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+      category: security
+      stride: S
+
+  - id: cyberrange.debug-mode
+    patterns:
+      - pattern: $APP.run(..., debug=True, ...)
+    languages: [python]
+    severity: WARNING
+    message: >-
+      The application starts with the Werkzeug debugger enabled. Anywhere reachable, the
+      debugger console is a code-execution surface.
+    metadata:
+      cwe: "CWE-489: Active Debug Code"
+      category: security
+      stride: I
+
+  - id: cyberrange.weak-random-token
+    patterns:
+      - pattern-either:
+          - pattern: random.choice(...)
+          - pattern: random.randint(...)
+          - pattern: random.random()
+      - pattern-inside: |
+          def $FUNC(...):
+              ...
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: (?i).*(token|code|invite|reset|secret|key).*
+    languages: [python]
+    severity: WARNING
+    message: >-
+      A value that guards access is generated with the non-cryptographic `random` module,
+      which is predictable from observed outputs.
+    metadata:
+      cwe: "CWE-330: Use of Insufficiently Random Values"
+      category: security
+      stride: S
+
+  - id: cyberrange.open-redirect
+    patterns:
+      - pattern-either:
+          - pattern: redirect(request.args.get(...))
+          - pattern: redirect(request.form.get(...))
+          - pattern: redirect(request.values.get(...))
+    languages: [python]
+    severity: WARNING
+    message: >-
+      The redirect target comes from the request, so the app can be used to send users to an
+      attacker's site from a trusted CyberRange link.
+    metadata:
+      cwe: "CWE-601: URL Redirection to Untrusted Site"
+      category: security
+      stride: S
+
+  - id: cyberrange.unsafe-deserialization
+    patterns:
+      - pattern-either:
+          - pattern: pickle.loads(...)
+          - pattern: pickle.load(...)
+          - pattern: yaml.load($DATA)
+          - pattern: marshal.loads(...)
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Untrusted bytes are deserialised with a format that can construct arbitrary objects,
+      which is remote code execution.
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      category: security
+      stride: E
+
+  - id: cyberrange.eval-on-request-data
+    patterns:
+      - pattern-either:
+          - pattern: eval(request.args.get(...))
+          - pattern: eval(request.form.get(...))
+          - pattern: exec(request.form.get(...))
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Request data reaches an evaluation sink and is executed as Python.
+    metadata:
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"
+      category: security
+      stride: E

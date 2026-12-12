@@ -1,0 +1,2172 @@
+{
+  "schema_version": "1.0",
+  "agent": {
+    "name": "cyberrange-security-review-agent",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-06T19:08:01Z",
+  "pull_request": {
+    "number": 21,
+    "title": "feat: player notes, attachment preview, note export",
+    "author": "team-member",
+    "url": "",
+    "commit": ""
+  },
+  "review": {
+    "repo": "/downloads/demo/repo_local",
+    "base": "main",
+    "head": "feature/player-notes",
+    "diff_source": "git diff main...feature/player-notes",
+    "duration_s": 7.31,
+    "scanners_requested": [
+      "bandit",
+      "semgrep",
+      "pip-audit"
+    ],
+    "scanners_disabled": []
+  },
+  "summary": {
+    "total": 10,
+    "by_severity": {
+      "critical": 0,
+      "high": 2,
+      "medium": 5,
+      "low": 3,
+      "info": 0
+    },
+    "actionable": 5,
+    "needs_review": 2,
+    "likely_false_positive": 3,
+    "suppressed": 3,
+    "verdict": "5 actionable issue(s) to address before merge; review the coverage gaps before relying on this report",
+    "human_review_required": true,
+    "highest_severity": "high"
+  },
+  "changed_files": [
+    {
+      "path": "README.md",
+      "status": "modified",
+      "added_lines": 5,
+      "removed_lines": 0,
+      "hunks": 1
+    },
+    {
+      "path": "app.py",
+      "status": "modified",
+      "added_lines": 39,
+      "removed_lines": 0,
+      "hunks": 3
+    },
+    {
+      "path": "requirements.txt",
+      "status": "modified",
+      "added_lines": 2,
+      "removed_lines": 3,
+      "hunks": 1
+    },
+    {
+      "path": "scripts/backup_db.py",
+      "status": "added",
+      "added_lines": 20,
+      "removed_lines": 0,
+      "hunks": 1
+    },
+    {
+      "path": "scripts/legacy_import.py",
+      "status": "added",
+      "added_lines": 17,
+      "removed_lines": 0,
+      "hunks": 1
+    },
+    {
+      "path": "tests/test_notes.py",
+      "status": "added",
+      "added_lines": 30,
+      "removed_lines": 0,
+      "hunks": 1
+    }
+  ],
+  "scanners": [
+    {
+      "name": "bandit",
+      "ran": true,
+      "skipped_by_design": false,
+      "available": true,
+      "version": "bandit 1.9.4",
+      "duration_s": 0.18,
+      "finding_count": 12,
+      "error": null,
+      "notes": [
+        "bandit could not parse ./scripts/legacy_import.py and reported them as not scanned"
+      ],
+      "files_scanned": [
+        "app.py",
+        "scripts/backup_db.py",
+        "scripts/legacy_import.py",
+        "tests/test_notes.py"
+      ],
+      "files_failed": [
+        {
+          "path": "scripts/legacy_import.py",
+          "reason": "syntax error while parsing AST from file"
+        }
+      ]
+    },
+    {
+      "name": "semgrep",
+      "ran": false,
+      "skipped_by_design": false,
+      "available": false,
+      "version": "",
+      "duration_s": 0.0,
+      "finding_count": 0,
+      "error": "semgrep could not be started: [Errno 2] No such file or directory: '/nonexistent/semgrep'",
+      "notes": [],
+      "files_scanned": [],
+      "files_failed": []
+    },
+    {
+      "name": "pip-audit",
+      "ran": true,
+      "skipped_by_design": false,
+      "available": true,
+      "version": "pip-audit 2.10.1",
+      "duration_s": 6.42,
+      "finding_count": 25,
+      "error": null,
+      "notes": [],
+      "files_scanned": [
+        "requirements.txt"
+      ],
+      "files_failed": []
+    }
+  ],
+  "coverage": {
+    "files_in_diff": 6,
+    "python_files_in_diff": [
+      "app.py",
+      "scripts/backup_db.py",
+      "scripts/legacy_import.py",
+      "tests/test_notes.py"
+    ],
+    "dependency_files_in_diff": [
+      "requirements.txt"
+    ],
+    "scanned": {
+      "bandit": [
+        "app.py",
+        "scripts/backup_db.py",
+        "scripts/legacy_import.py",
+        "tests/test_notes.py"
+      ],
+      "pip-audit": [
+        "requirements.txt"
+      ]
+    },
+    "not_scanned": [
+      {
+        "path": "app.py",
+        "scanner": "semgrep",
+        "reason": "semgrep could not be started: [Errno 2] No such file or directory: '/nonexistent/semgrep'"
+      },
+      {
+        "path": "scripts/backup_db.py",
+        "scanner": "semgrep",
+        "reason": "semgrep could not be started: [Errno 2] No such file or directory: '/nonexistent/semgrep'"
+      },
+      {
+        "path": "scripts/legacy_import.py",
+        "scanner": "bandit",
+        "reason": "syntax error while parsing AST from file"
+      },
+      {
+        "path": "scripts/legacy_import.py",
+        "scanner": "semgrep",
+        "reason": "semgrep could not be started: [Errno 2] No such file or directory: '/nonexistent/semgrep'"
+      },
+      {
+        "path": "tests/test_notes.py",
+        "scanner": "semgrep",
+        "reason": "semgrep could not be started: [Errno 2] No such file or directory: '/nonexistent/semgrep'"
+      }
+    ],
+    "skipped": [
+      {
+        "path": "README.md",
+        "reason": "not a Python or dependency file; the scanners have no rules for it"
+      }
+    ],
+    "tool_errors": [
+      {
+        "scanner": "semgrep",
+        "error": "semgrep could not be started: [Errno 2] No such file or directory: '/nonexistent/semgrep'"
+      }
+    ],
+    "limitations": [
+      "The agent reads the changed files at the head commit; it does not execute the application.",
+      "Validation is pattern and dataflow heuristics over the enclosing function, not a full interprocedural taint analysis.",
+      "Template files, SQL migrations and JavaScript are not scanned; only Python and dependency manifests are.",
+      "A clean report means the scanners and the context checks found nothing in the changed lines; it is not proof that the change is safe."
+    ]
+  },
+  "findings": [
+    {
+      "id": "CR-001",
+      "title": "Hard-coded secret in configuration at app.py:10",
+      "path": "app.py",
+      "line_start": 10,
+      "line_end": 10,
+      "code_snippet": "9 app.config[\"UPLOAD_FOLDER\"] = os.path.join(app.root_path, \"instance\", \"uploads\")\n10 app.config[\"EXPORT_TOKEN\"] = \"cr-export-9f2b7c41\"\n11 os.makedirs(app.config[\"UPLOAD_FOLDER\"], exist_ok=True)",
+      "severity": "medium",
+      "severity_score": 5.4,
+      "confidence": "medium",
+      "confidence_score": 0.5,
+      "category": "CWE-259 Hard-coded Password",
+      "family": "hardcoded-credentials",
+      "cwe": [
+        259
+      ],
+      "stride": {
+        "primary": "S",
+        "primary_name": "Spoofing",
+        "secondary": [],
+        "secondary_names": [],
+        "reasoning": "A password literal appears in source, so it is shared by everyone with repository access.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B105 at line 10: Possible hardcoded password: 'cr-export-9f2b7c41'",
+        "No context signal fired; the finding is reported as-is for a reviewer to judge.",
+        "base severity medium from CWE-259 (Hard-coded Password)",
+        "starting confidence 0.60",
+        "validation could not settle it either way (-0.10)"
+      ],
+      "explanation": "Possible hardcoded password: 'cr-export-9f2b7c41' Correlated from 1 scanner result(s): bandit:B105.",
+      "impact": "Authenticate as the account the password belongs to, or reuse it against other services.",
+      "remediation": "Remove the literal, load it from configuration, and rotate the credential.",
+      "validation": {
+        "decision": "needs_review",
+        "reasons": [
+          "No context signal fired; the finding is reported as-is for a reviewer to judge."
+        ],
+        "signals": [],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "note": "no enclosing function found"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "note": "no enclosing function"
+        },
+        "function": {
+          "name": "",
+          "line": 0,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "source"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B105",
+          "message": "Possible hardcoded password: 'cr-export-9f2b7c41'",
+          "line": 10,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "hardcoded_password_string",
+            "scanner_confidence": "medium",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-004",
+        "CR-005",
+        "CR-006"
+      ],
+      "human_review_status": "pending_review",
+      "status": "needs_review",
+      "suppressed_by": null,
+      "fingerprint": "9edcafcd3b845b79",
+      "scanner_rule_ids": [
+        "B105"
+      ]
+    },
+    {
+      "id": "CR-002",
+      "title": "SQL injection in add_note() (/notes)",
+      "path": "app.py",
+      "line_start": 326,
+      "line_end": 326,
+      "code_snippet": "325     note = request.form.get(\"note\", \"\")\n326     sql = \"INSERT INTO notes(user_id, body) VALUES (%d, '%s')\" % (session[\"user_id\"], note)\n327     db().execute(sql)",
+      "severity": "high",
+      "severity_score": 7.8,
+      "confidence": "high",
+      "confidence_score": 0.75,
+      "category": "CWE-89 SQL Injection",
+      "family": "sql-injection",
+      "cwe": [
+        89
+      ],
+      "stride": {
+        "primary": "T",
+        "primary_name": "Tampering",
+        "secondary": [
+          "E"
+        ],
+        "secondary_names": [
+          "Elevation of privilege"
+        ],
+        "reasoning": "User-controlled text is concatenated into SQL, so a request can change the query itself and run with the application's database privileges. Confirmed in the changed code: line 325: note = request.form.get(\"note\", \"\"), line 326: sql derived from note reach the flagged expression in the same function. The enclosing route carries login_required, so exploitation is limited to authenticated users.",
+        "confidence": "high",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B608 at line 326: Possible SQL injection vector through string-based query construction.",
+        "Request data reaches the flagged expression: line 325: note = request.form.get(\"note\", \"\"); line 326: sql derived from note",
+        "The enclosing route carries login_required, which limits who can reach it.",
+        "base severity high from CWE-89 (SQL Injection)",
+        "request data confirmed reaching the sink (+0.6): score now 8.4",
+        "behind a login guard (-0.6): score now 7.8",
+        "starting confidence 0.60",
+        "code context confirms request data reaches the sink (+0.15)"
+      ],
+      "explanation": "Possible SQL injection vector through string-based query construction. Correlated from 1 scanner result(s): bandit:B608.",
+      "impact": "Read or modify any row in the database, including other users' password hashes, team membership and challenge flags.",
+      "remediation": "Build the query with bound parameters (`?` placeholders and a tuple of values). Never interpolate request data into SQL.",
+      "validation": {
+        "decision": "actionable",
+        "reasons": [
+          "Request data reaches the flagged expression: line 325: note = request.form.get(\"note\", \"\"); line 326: sql derived from note",
+          "The enclosing route carries login_required, which limits who can reach it."
+        ],
+        "signals": [
+          {
+            "kind": "taint_confirmed",
+            "weight": 2,
+            "detail": "Request data reaches the flagged expression: line 325: note = request.form.get(\"note\", \"\"); line 326: sql derived from note"
+          },
+          {
+            "kind": "authenticated_route",
+            "weight": -1,
+            "detail": "The enclosing route carries login_required, which limits who can reach it."
+          }
+        ],
+        "taint": {
+          "confirmed": true,
+          "sources": [
+            "line 325: note = request.form.get(\"note\", \"\")",
+            "line 326: sql derived from note"
+          ],
+          "path": [
+            "line 325: note = request.form.get(\"note\", \"\")",
+            "line 326: sql derived from note"
+          ],
+          "flagged_line": "sql = \"INSERT INTO notes(user_id, body) VALUES (%d, '%s')\" % (session[\"user_id\"], note)",
+          "note": "request data reaches the flagged expression"
+        },
+        "authorization": {
+          "is_route": true,
+          "decorators": [
+            "login_required"
+          ],
+          "route": "/notes",
+          "params": [],
+          "note": "route is guarded"
+        },
+        "function": {
+          "name": "add_note",
+          "line": 324,
+          "decorators": [
+            "app.route('/notes', methods=['POST'])",
+            "login_required"
+          ],
+          "route": "/notes"
+        },
+        "file_kind": "source"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B608",
+          "message": "Possible SQL injection vector through string-based query construction.",
+          "line": 326,
+          "scanner_severity": "medium",
+          "metadata": {
+            "test_name": "hardcoded_sql_expressions",
+            "scanner_confidence": "low",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-003"
+      ],
+      "human_review_status": "pending_review",
+      "status": "actionable",
+      "suppressed_by": null,
+      "fingerprint": "d3113d0d82630686",
+      "scanner_rule_ids": [
+        "B608"
+      ]
+    },
+    {
+      "id": "CR-003",
+      "title": "Missing object ownership check (IDOR) in get_note() (/api/notes/<int:note_id>)",
+      "path": "app.py",
+      "line_start": 334,
+      "line_end": 334,
+      "code_snippet": "row = db().execute(\"SELECT id,user_id,body FROM notes WHERE id=?\", (note_id,)).fetchone()",
+      "severity": "medium",
+      "severity_score": 4.8,
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "category": "CWE-639 Insecure Direct Object Reference",
+      "family": "idor",
+      "cwe": [
+        639
+      ],
+      "stride": {
+        "primary": "I",
+        "primary_name": "Information disclosure",
+        "secondary": [
+          "E"
+        ],
+        "secondary_names": [
+          "Elevation of privilege"
+        ],
+        "reasoning": "The route looks an object up by an id from the request and never checks that the caller owns it. The enclosing route carries login_required, so exploitation is limited to authenticated users.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "context-analysis AUTHZ-OBJECT-OWNERSHIP at line 334: Route /api/notes/<int:note_id> looks up an object by note_id and never checks that the caller owns it.",
+        "The enclosing route carries login_required, which limits who can reach it.",
+        "base severity medium from CWE-639 (Insecure Direct Object Reference)",
+        "behind a login guard (-0.6): score now 4.8",
+        "starting confidence 0.60",
+        "validation could not settle it either way (-0.10)",
+        "agent heuristic rather than a scanner rule (-0.15)"
+      ],
+      "explanation": "Route /api/notes/<int:note_id> looks up an object by note_id and never checks that the caller owns it. Correlated from 1 scanner result(s): context-analysis:AUTHZ-OBJECT-OWNERSHIP.",
+      "impact": "Read or change other teams' submissions, notes and activity by changing the id.",
+      "remediation": "Scope every lookup by the session user or their team, and return 404 rather than 403 so ids cannot be enumerated.",
+      "validation": {
+        "decision": "needs_review",
+        "reasons": [
+          "The enclosing route carries login_required, which limits who can reach it."
+        ],
+        "signals": [
+          {
+            "kind": "authenticated_route",
+            "weight": -1,
+            "detail": "The enclosing route carries login_required, which limits who can reach it."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "flagged_line": "row = db().execute(\"SELECT id,user_id,body FROM notes WHERE id=?\", (note_id,)).fetchone()",
+          "note": "no request data found reaching the flagged expression in this function"
+        },
+        "authorization": {
+          "is_route": true,
+          "decorators": [
+            "login_required"
+          ],
+          "route": "/api/notes/<int:note_id>",
+          "params": [
+            "note_id"
+          ],
+          "note": "route is guarded"
+        },
+        "function": {
+          "name": "get_note",
+          "line": 333,
+          "decorators": [
+            "app.route('/api/notes/<int:note_id>')",
+            "login_required"
+          ],
+          "route": "/api/notes/<int:note_id>"
+        },
+        "file_kind": "source"
+      },
+      "sources": [
+        {
+          "scanner": "context-analysis",
+          "rule_id": "AUTHZ-OBJECT-OWNERSHIP",
+          "message": "Route /api/notes/<int:note_id> looks up an object by note_id and never checks that the caller owns it.",
+          "line": 334,
+          "scanner_severity": "medium",
+          "metadata": {
+            "route": "/api/notes/<int:note_id>",
+            "function": "get_note"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-002"
+      ],
+      "human_review_status": "pending_review",
+      "status": "needs_review",
+      "suppressed_by": null,
+      "fingerprint": "a8ce79dd2edfec01",
+      "scanner_rule_ids": [
+        "AUTHZ-OBJECT-OWNERSHIP"
+      ]
+    },
+    {
+      "id": "CR-004",
+      "title": "Vulnerable dependency: flask 2.2.2 (2 advisories)",
+      "path": "requirements.txt",
+      "line_start": 1,
+      "line_end": 1,
+      "code_snippet": "flask==2.2.2",
+      "severity": "medium",
+      "severity_score": 5.4,
+      "confidence": "medium",
+      "confidence_score": 0.7,
+      "category": "CWE-1395 Dependency on a Vulnerable Third-Party Component",
+      "family": "dependency",
+      "cwe": [
+        1395
+      ],
+      "stride": {
+        "primary": "E",
+        "primary_name": "Elevation of privilege",
+        "secondary": [
+          "I"
+        ],
+        "secondary_names": [
+          "Information disclosure"
+        ],
+        "reasoning": "A dependency pinned in this PR has a published advisory, so the vulnerable code path is present in the deployed image. Exploitability depends on whether the vulnerable feature is used by CyberRange; a reviewer should confirm before accepting. Advisory keywords: session, cookie.",
+        "confidence": "high",
+        "mapped": true
+      },
+      "evidence": [
+        "pip-audit PYSEC-2023-62 at line 1: flask 2.2.2 has a published advisory: PYSEC-2023-62",
+        "pip-audit PYSEC-2023-62 at line 1: flask 2.2.2 has a published advisory: PYSEC-2023-62",
+        "pip-audit PYSEC-2026-2151 at line 1: flask 2.2.2 has a published advisory: PYSEC-2026-2151",
+        "pip-audit PYSEC-2026-2151 at line 1: flask 2.2.2 has a published advisory: PYSEC-2026-2151",
+        "flask is pinned to 2.2.2 which has advisory PYSEC-2023-62.",
+        "base severity medium from rule family 'dependency'",
+        "starting confidence 0.60",
+        "published advisory for the pinned version (+0.10)"
+      ],
+      "explanation": "flask 2.2.2 has a published advisory: PYSEC-2023-62 Correlated from 4 scanner result(s): pip-audit:PYSEC-2023-62, pip-audit:PYSEC-2023-62, pip-audit:PYSEC-2026-2151, pip-audit:PYSEC-2026-2151.",
+      "impact": "Depends on the advisory: from information disclosure up to remote code execution in the component's own code path.",
+      "remediation": "Upgrade to the fixed version listed in the advisory and re-run the review.",
+      "validation": {
+        "decision": "actionable",
+        "reasons": [
+          "flask is pinned to 2.2.2 which has advisory PYSEC-2023-62."
+        ],
+        "signals": [
+          {
+            "kind": "dependency_advisory",
+            "weight": 1,
+            "detail": "flask is pinned to 2.2.2 which has advisory PYSEC-2023-62."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "note": "no enclosing function found"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "note": "no enclosing function"
+        },
+        "function": {
+          "name": "",
+          "line": 0,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "source"
+      },
+      "sources": [
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-62",
+          "message": "flask 2.2.2 has a published advisory: PYSEC-2023-62",
+          "line": 1,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "flask",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.2.5",
+              "2.3.2"
+            ],
+            "aliases": [
+              "CVE-2023-30861",
+              "GHSA-m2qf-hxjv-5gpq"
+            ],
+            "description": "When all of the following conditions are met, a response containing data intended for one client may be cached and subsequently sent by a proxy to other clients. If the proxy also caches `Set-Cookie` headers, it may send one client's `session` cookie to other clients. The severity depends on the application's use of the session, and the proxy's behavior regarding cookies. The risk depends on _all_ these conditions being met.  1. The application must be hosted behind a caching proxy that does not strip cookies or ignore responses with cookies. 2. The application sets [`session.permanent = True`",
+            "dependency_keywords": [
+              "session",
+              "cookie"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-62",
+          "message": "flask 2.2.2 has a published advisory: PYSEC-2023-62",
+          "line": 1,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "flask",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.2.5",
+              "2.3.2"
+            ],
+            "aliases": [
+              "CVE-2023-30861",
+              "GHSA-m2qf-hxjv-5gpq"
+            ],
+            "description": "Flask is a lightweight WSGI web application framework. When all of the following conditions are met, a response containing data intended for one client may be cached and subsequently sent by the proxy to other clients. If the proxy also caches `Set-Cookie` headers, it may send one client's `session` cookie to other clients. The severity depends on the application's use of the session and the proxy's behavior regarding cookies. The risk depends on all these conditions being met.  1. The application must be hosted behind a caching proxy that does not strip cookies or ignore responses with cookie",
+            "dependency_keywords": [
+              "session",
+              "cookie"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2151",
+          "message": "flask 2.2.2 has a published advisory: PYSEC-2026-2151",
+          "line": 1,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "flask",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.3"
+            ],
+            "aliases": [
+              "CVE-2026-27205",
+              "GHSA-68rp-wp8r-4726"
+            ],
+            "description": "When the `session` object is accessed, Flask should set the `Vary: Cookie` header. This instructs caches not to cache the response, as it may contain information specific to a logged in user. This is handled in most cases, but some forms of access such as the Python `in` operator were overlooked.  The severity depends on the application's use of the session, and the cache's behavior regarding cookies. The risk depends on all these conditions being met.  1. The application must be hosted behind a caching proxy that does not ignore responses with cookies. 2. The application does not set a `Cache",
+            "dependency_keywords": [
+              "session",
+              "cookie"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2151",
+          "message": "flask 2.2.2 has a published advisory: PYSEC-2026-2151",
+          "line": 1,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "flask",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.3"
+            ],
+            "aliases": [
+              "CVE-2026-27205",
+              "GHSA-68rp-wp8r-4726"
+            ],
+            "description": "Flask is a web server gateway interface (WSGI) web application framework. In versions 3.1.2 and below, when the session object is accessed, Flask should set the Vary: Cookie header., resulting in a Use of Cache Containing Sensitive Information vulnerability. The logic instructs caches not to cache the response, as it may contain information specific to a logged in user. This is handled in most cases, but some forms of access such as the Python in operator were overlooked. The severity and risk depend on the application being hosted behind a caching proxy that doesn't ignore responses with cook",
+            "dependency_keywords": [
+              "session",
+              "cookie"
+            ]
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-001",
+        "CR-005",
+        "CR-006",
+        "CR-010"
+      ],
+      "human_review_status": "pending_review",
+      "status": "actionable",
+      "suppressed_by": null,
+      "fingerprint": "be649291aa090e62",
+      "scanner_rule_ids": [
+        "PYSEC-2023-62",
+        "PYSEC-2023-62",
+        "PYSEC-2026-2151",
+        "PYSEC-2026-2151"
+      ]
+    },
+    {
+      "id": "CR-005",
+      "title": "Vulnerable dependency: werkzeug 2.2.2 (11 advisories)",
+      "path": "requirements.txt",
+      "line_start": 2,
+      "line_end": 2,
+      "code_snippet": "werkzeug==2.2.2",
+      "severity": "medium",
+      "severity_score": 5.4,
+      "confidence": "medium",
+      "confidence_score": 0.7,
+      "category": "CWE-1395 Dependency on a Vulnerable Third-Party Component",
+      "family": "dependency",
+      "cwe": [
+        1395
+      ],
+      "stride": {
+        "primary": "E",
+        "primary_name": "Elevation of privilege",
+        "secondary": [
+          "I"
+        ],
+        "secondary_names": [
+          "Information disclosure"
+        ],
+        "reasoning": "A dependency pinned in this PR has a published advisory, so the vulnerable code path is present in the deployed image. Exploitability depends on whether the vulnerable feature is used by CyberRange; a reviewer should confirm before accepting. Advisory keywords: denial of service.",
+        "confidence": "high",
+        "mapped": true
+      },
+      "evidence": [
+        "pip-audit PYSEC-2023-221 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2023-221",
+        "pip-audit PYSEC-2023-221 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2023-221",
+        "pip-audit PYSEC-2023-57 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2023-57",
+        "pip-audit PYSEC-2023-57 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2023-57",
+        "pip-audit PYSEC-2023-58 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2023-58",
+        "pip-audit PYSEC-2023-58 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2023-58",
+        "pip-audit PYSEC-2026-1860 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-1860",
+        "pip-audit PYSEC-2026-2043 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2043",
+        "pip-audit PYSEC-2026-2043 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2043",
+        "pip-audit PYSEC-2026-2044 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2044",
+        "pip-audit PYSEC-2026-2044 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2044",
+        "pip-audit PYSEC-2026-2045 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2045",
+        "pip-audit PYSEC-2026-2045 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2045",
+        "pip-audit PYSEC-2026-2046 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2046",
+        "pip-audit PYSEC-2026-2046 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2046",
+        "pip-audit PYSEC-2026-2320 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2320",
+        "pip-audit PYSEC-2026-2320 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-2320",
+        "pip-audit PYSEC-2026-3417 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-3417",
+        "pip-audit PYSEC-2026-4312 at line 2: werkzeug 2.2.2 has a published advisory: PYSEC-2026-4312",
+        "werkzeug is pinned to 2.2.2 which has advisory PYSEC-2023-221.",
+        "base severity medium from rule family 'dependency'",
+        "starting confidence 0.60",
+        "published advisory for the pinned version (+0.10)"
+      ],
+      "explanation": "werkzeug 2.2.2 has a published advisory: PYSEC-2023-221 Correlated from 19 scanner result(s): pip-audit:PYSEC-2023-221, pip-audit:PYSEC-2023-221, pip-audit:PYSEC-2023-57, pip-audit:PYSEC-2023-57, pip-audit:PYSEC-2023-58, pip-audit:PYSEC-2023-58, pip-audit:PYSEC-2026-1860, pip-audit:PYSEC-2026-2043, pip-audit:PYSEC-2026-2043, pip-audit:PYSEC-2026-2044, pip-audit:PYSEC-2026-2044, pip-audit:PYSEC-2026-2045, pip-audit:PYSEC-2026-2045, pip-audit:PYSEC-2026-2046, pip-audit:PYSEC-2026-2046, pip-audit:PYSEC-2026-2320, pip-audit:PYSEC-2026-2320, pip-audit:PYSEC-2026-3417, pip-audit:PYSEC-2026-4312.",
+      "impact": "Depends on the advisory: from information disclosure up to remote code execution in the component's own code path.",
+      "remediation": "Upgrade to the fixed version listed in the advisory and re-run the review.",
+      "validation": {
+        "decision": "actionable",
+        "reasons": [
+          "werkzeug is pinned to 2.2.2 which has advisory PYSEC-2023-221."
+        ],
+        "signals": [
+          {
+            "kind": "dependency_advisory",
+            "weight": 1,
+            "detail": "werkzeug is pinned to 2.2.2 which has advisory PYSEC-2023-221."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "note": "no enclosing function found"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "note": "no enclosing function"
+        },
+        "function": {
+          "name": "",
+          "line": 0,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "source"
+      },
+      "sources": [
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-221",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2023-221",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.3.8",
+              "3.0.1"
+            ],
+            "aliases": [
+              "GHSA-hrfv-mqp8-q5rw",
+              "CVE-2023-46136"
+            ],
+            "description": "Werkzeug multipart data parser needs to find a boundary that may be between consecutive chunks. That's why parsing is based on looking for newline characters. Unfortunately, code looking for partial boundary in the buffer is written inefficiently, so if we upload a file that starts with CR or LF and then is followed by megabytes of data without these characters: all of these bytes are appended chunk by chunk into internal bytearray and lookup for boundary is performed on growing buffer.  This allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that ",
+            "dependency_keywords": [
+              "denial of service"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-221",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2023-221",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.3.8",
+              "3.0.1"
+            ],
+            "aliases": [
+              "GHSA-hrfv-mqp8-q5rw",
+              "CVE-2023-46136"
+            ],
+            "description": "Werkzeug is a comprehensive WSGI web application library. If an upload of a file that starts with CR or LF and then is followed by megabytes of data without these characters: all of these bytes are appended chunk by chunk into internal bytearray and lookup for boundary is performed on growing buffer. This allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that will parse it. The amount of CPU time required can block worker processes from handling legitimate requests. This vulnerability has been patched in version 3.0.1.",
+            "dependency_keywords": [
+              "denial of service"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-57",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2023-57",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.2.3"
+            ],
+            "aliases": [
+              "GHSA-px8h-6qxv-m22q",
+              "CVE-2023-23934"
+            ],
+            "description": "Browsers may allow \"nameless\" cookies that look like `=value` instead of `key=value`. A vulnerable browser may allow a compromised application on an adjacent subdomain to exploit this to set a cookie like `=__Host-test=bad` for another subdomain.  Werkzeug <= 2.2.2 will parse the cookie `=__Host-test=bad` as `__Host-test=bad`. If a Werkzeug application is running next to a vulnerable or malicious subdomain which sets such a cookie using a vulnerable browser, the Werkzeug application will see the bad cookie value but the valid cookie key.",
+            "dependency_keywords": [
+              "cookie"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-57",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2023-57",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.2.3"
+            ],
+            "aliases": [
+              "GHSA-px8h-6qxv-m22q",
+              "CVE-2023-23934"
+            ],
+            "description": "Werkzeug is a comprehensive WSGI web application library. Browsers may allow \"nameless\" cookies that look like `=value` instead of `key=value`. A vulnerable browser may allow a compromised application on an adjacent subdomain to exploit this to set a cookie like `=__Host-test=bad` for another subdomain. Werkzeug prior to 2.2.3 will parse the cookie `=__Host-test=bad` as __Host-test=bad`. If a Werkzeug application is running next to a vulnerable or malicious subdomain which sets such a cookie using a vulnerable browser, the Werkzeug application will see the bad cookie value but the valid cookie",
+            "dependency_keywords": [
+              "cookie"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-58",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2023-58",
+          "line": 2,
+          "scanner_severity": "critical",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.2.3"
+            ],
+            "aliases": [
+              "GHSA-xg9f-g7g7-2323",
+              "CVE-2023-25577"
+            ],
+            "description": "Werkzeug's multipart form data parser will parse an unlimited number of parts, including file parts. Parts can be a small amount of bytes, but each requires CPU time to parse and may use more memory as Python data. If a request can be made to an endpoint that accesses `request.data`, `request.form`, `request.files`, or `request.get_data(parse_form_data=False)`, it can cause unexpectedly high resource usage.  This allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that will parse it. The amount of CPU time required can block worker processes from ha",
+            "dependency_keywords": [
+              "denial of service"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2023-58",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2023-58",
+          "line": 2,
+          "scanner_severity": "critical",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "2.2.3"
+            ],
+            "aliases": [
+              "GHSA-xg9f-g7g7-2323",
+              "CVE-2023-25577"
+            ],
+            "description": "Werkzeug is a comprehensive WSGI web application library. Prior to version 2.2.3, Werkzeug's multipart form data parser will parse an unlimited number of parts, including file parts. Parts can be a small amount of bytes, but each requires CPU time to parse and may use more memory as Python data. If a request can be made to an endpoint that accesses `request.data`, `request.form`, `request.files`, or `request.get_data(parse_form_data=False)`, it can cause unexpectedly high resource usage. This allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that ",
+            "dependency_keywords": [
+              "denial of service"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-1860",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-1860",
+          "line": 2,
+          "scanner_severity": "critical",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.0.6"
+            ],
+            "aliases": [
+              "CVE-2024-49767",
+              "GHSA-q34m-jh98-gwm2",
+              "PYSEC-2026-3417"
+            ],
+            "description": "Applications using Werkzeug to parse `multipart/form-data` requests are vulnerable to resource exhaustion. A specially crafted form body can bypass the `Request.max_form_memory_size` setting.   The `Request.max_content_length` setting, as well as resource limits provided by deployment software and platforms, are also available to limit the resources used during a request. This vulnerability does not affect those settings. All three types of limits should be considered and set appropriately when deploying an application.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2043",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2043",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.0.3"
+            ],
+            "aliases": [
+              "GHSA-2g68-c3qc-8985",
+              "CVE-2024-34069"
+            ],
+            "description": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and enter the debugger PIN, but if they are successful it allows access to the debugger even if it is only running on localhost. This also requires the attacker to guess a URL in the developer's application that will trigger the debugger.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2043",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2043",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.0.3"
+            ],
+            "aliases": [
+              "GHSA-2g68-c3qc-8985",
+              "CVE-2024-34069"
+            ],
+            "description": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and enter the debugger PIN, but if they are successful it allows access to the debugger even if it is only running on localhost. This also requires the attacker to guess a URL in the developer's application that will trigger the debugger.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2044",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2044",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.5"
+            ],
+            "aliases": [
+              "CVE-2026-21860",
+              "GHSA-87hc-h4r5-73f7"
+            ],
+            "description": "Werkzeug's `safe_join` function allows path segments with Windows device names that have file extensions or trailing spaces. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. Windows still accepts them with any file extension, such as `CON.txt`, or trailing spaces such as `CON `.  This was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the fix failed to account for compound extensions such as `CON.txt.html` or trailing spaces. It also missed some additional s",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2044",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2044",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.5"
+            ],
+            "aliases": [
+              "CVE-2026-21860",
+              "GHSA-87hc-h4r5-73f7"
+            ],
+            "description": "Werkzeug's `safe_join` function allows path segments with Windows device names that have file extensions or trailing spaces. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. Windows still accepts them with any file extension, such as `CON.txt`, or trailing spaces such as `CON `.  This was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the fix failed to account for compound extensions such as `CON.txt.html` or trailing spaces. It also missed some additional s",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2045",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2045",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.0.6"
+            ],
+            "aliases": [
+              "GHSA-f9vj-2wh5-fj8j",
+              "CVE-2024-49766"
+            ],
+            "description": "On Python < 3.11 on Windows, `os.path.isabs()` does not catch UNC paths like `//server/share`. Werkzeug's `safe_join()` relies on this check, and so can produce a path that is not safe, potentially allowing unintended access to data. Applications using Python >= 3.11, or not using Windows, are not vulnerable.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2045",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2045",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.0.6"
+            ],
+            "aliases": [
+              "GHSA-f9vj-2wh5-fj8j",
+              "CVE-2024-49766"
+            ],
+            "description": "On Python < 3.11 on Windows, `os.path.isabs()` does not catch UNC paths like `//server/share`. Werkzeug's `safe_join()` relies on this check, and so can produce a path that is not safe, potentially allowing unintended access to data. Applications using Python >= 3.11, or not using Windows, are not vulnerable.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2046",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2046",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.4"
+            ],
+            "aliases": [
+              "CVE-2025-66221",
+              "GHSA-hgf8-39gv-g3f2"
+            ],
+            "description": "Werkzeug's `safe_join` function allows path segments with Windows device names. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. `send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2046",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2046",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.4"
+            ],
+            "aliases": [
+              "CVE-2025-66221",
+              "GHSA-hgf8-39gv-g3f2"
+            ],
+            "description": "Werkzeug's `safe_join` function allows path segments with Windows device names. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. `send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, but reading will hang indefinitely.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2320",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2320",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.6"
+            ],
+            "aliases": [
+              "CVE-2026-27199",
+              "GHSA-29vq-49wr-vm6x"
+            ],
+            "description": "Werkzeug's `safe_join` function allows Windows device names as filenames if when preceded by other path segments.  This was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact that `safe_join` accepts paths with multiple segments, such as `example/NUL`.  `send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened successfully, bu",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-2320",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-2320",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.6"
+            ],
+            "aliases": [
+              "CVE-2026-27199",
+              "GHSA-29vq-49wr-vm6x"
+            ],
+            "description": "Werkzeug is a comprehensive WSGI web application library. Versions 3.1.5 and below, the safe_join function allows Windows device names as filenames if preceded by other path segments. This was previously reported as GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact that safe_join accepts paths with multiple segments, such as example/NUL. The function send_from_directory uses safe_join to safely serve files at user-specified paths under a directory. If the application is running on Windows, and the requested path ends with a special device name, the file will be opened",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-3417",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-3417",
+          "line": 2,
+          "scanner_severity": "critical",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.0.6"
+            ],
+            "aliases": [
+              "CVE-2024-49767",
+              "GHSA-q34m-jh98-gwm2"
+            ],
+            "description": "Applications using Werkzeug to parse `multipart/form-data` requests are vulnerable to resource exhaustion. A specially crafted form body can bypass the `Request.max_form_memory_size` setting.   The `Request.max_content_length` setting, as well as resource limits provided by deployment software and platforms, are also available to limit the resources used during a request. This vulnerability does not affect those settings. All three types of limits should be considered and set appropriately when deploying an application.",
+            "dependency_keywords": []
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-4312",
+          "message": "werkzeug 2.2.2 has a published advisory: PYSEC-2026-4312",
+          "line": 2,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "werkzeug",
+            "version": "2.2.2",
+            "fix_versions": [
+              "3.1.9"
+            ],
+            "aliases": [
+              "GHSA-g6x2-hccm-hh4m",
+              "CVE-2026-102598"
+            ],
+            "description": "Werkzeug's `safe_join` function allows Windows device names as filenames when they have an empty ADS marker on NTFS.  This was previously reported as https://github.com/pallets/werkzeug/security/advisories/GHSA-hgf8-39gv-g3f2, but the added filtering failed to account for the fact Windows allows special device names with an empty ADS marker, such as `NUL:`.  `send_from_directory` uses `safe_join` to safely serve files at user-specified paths under a directory. If the application is running on Windows and NTFS, and the requested path ends with a special device name, the file will be opened succ",
+            "dependency_keywords": []
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-001",
+        "CR-004",
+        "CR-006",
+        "CR-010"
+      ],
+      "human_review_status": "pending_review",
+      "status": "actionable",
+      "suppressed_by": null,
+      "fingerprint": "ad9d5a909848d0f0",
+      "scanner_rule_ids": [
+        "PYSEC-2023-221",
+        "PYSEC-2023-221",
+        "PYSEC-2023-57",
+        "PYSEC-2023-57",
+        "PYSEC-2023-58",
+        "PYSEC-2023-58",
+        "PYSEC-2026-1860",
+        "PYSEC-2026-2043",
+        "PYSEC-2026-2043",
+        "PYSEC-2026-2044",
+        "PYSEC-2026-2044",
+        "PYSEC-2026-2045",
+        "PYSEC-2026-2045",
+        "PYSEC-2026-2046",
+        "PYSEC-2026-2046",
+        "PYSEC-2026-2320",
+        "PYSEC-2026-2320",
+        "PYSEC-2026-3417",
+        "PYSEC-2026-4312"
+      ]
+    },
+    {
+      "id": "CR-006",
+      "title": "Vulnerable dependency: pytest 8.3.4",
+      "path": "requirements.txt",
+      "line_start": 3,
+      "line_end": 3,
+      "code_snippet": "pytest==8.3.4",
+      "severity": "medium",
+      "severity_score": 5.4,
+      "confidence": "medium",
+      "confidence_score": 0.7,
+      "category": "CWE-1395 Dependency on a Vulnerable Third-Party Component",
+      "family": "dependency",
+      "cwe": [
+        1395
+      ],
+      "stride": {
+        "primary": "E",
+        "primary_name": "Elevation of privilege",
+        "secondary": [
+          "I"
+        ],
+        "secondary_names": [
+          "Information disclosure"
+        ],
+        "reasoning": "A dependency pinned in this PR has a published advisory, so the vulnerable code path is present in the deployed image. Exploitability depends on whether the vulnerable feature is used by CyberRange; a reviewer should confirm before accepting. Advisory keywords: denial of service.",
+        "confidence": "high",
+        "mapped": true
+      },
+      "evidence": [
+        "pip-audit PYSEC-2026-1845 at line 3: pytest 8.3.4 has a published advisory: PYSEC-2026-1845",
+        "pip-audit PYSEC-2026-1845 at line 3: pytest 8.3.4 has a published advisory: PYSEC-2026-1845",
+        "pytest is pinned to 8.3.4 which has advisory PYSEC-2026-1845.",
+        "base severity medium from rule family 'dependency'",
+        "starting confidence 0.60",
+        "published advisory for the pinned version (+0.10)"
+      ],
+      "explanation": "pytest 8.3.4 has a published advisory: PYSEC-2026-1845 Correlated from 2 scanner result(s): pip-audit:PYSEC-2026-1845, pip-audit:PYSEC-2026-1845.",
+      "impact": "Depends on the advisory: from information disclosure up to remote code execution in the component's own code path.",
+      "remediation": "Upgrade to the fixed version listed in the advisory and re-run the review.",
+      "validation": {
+        "decision": "actionable",
+        "reasons": [
+          "pytest is pinned to 8.3.4 which has advisory PYSEC-2026-1845."
+        ],
+        "signals": [
+          {
+            "kind": "dependency_advisory",
+            "weight": 1,
+            "detail": "pytest is pinned to 8.3.4 which has advisory PYSEC-2026-1845."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "note": "no enclosing function found"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "note": "no enclosing function"
+        },
+        "function": {
+          "name": "",
+          "line": 0,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "source"
+      },
+      "sources": [
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-1845",
+          "message": "pytest 8.3.4 has a published advisory: PYSEC-2026-1845",
+          "line": 3,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "pytest",
+            "version": "8.3.4",
+            "fix_versions": [
+              "9.0.3"
+            ],
+            "aliases": [
+              "GHSA-6w46-j5rx-g56g",
+              "CVE-2025-71176"
+            ],
+            "description": "pytest through 9.0.2 on UNIX relies on directories with the `/tmp/pytest-of-{user}` name pattern, which allows local users to cause a denial of service or possibly gain privileges.",
+            "dependency_keywords": [
+              "denial of service"
+            ]
+          }
+        },
+        {
+          "scanner": "pip-audit",
+          "rule_id": "PYSEC-2026-1845",
+          "message": "pytest 8.3.4 has a published advisory: PYSEC-2026-1845",
+          "line": 3,
+          "scanner_severity": "medium",
+          "metadata": {
+            "package": "pytest",
+            "version": "8.3.4",
+            "fix_versions": [
+              "9.0.3"
+            ],
+            "aliases": [
+              "GHSA-6w46-j5rx-g56g",
+              "CVE-2025-71176"
+            ],
+            "description": "pytest through 9.0.2 on UNIX relies on directories with the `/tmp/pytest-of-{user}` name pattern, which allows local users to cause a denial of service or possibly gain privileges.",
+            "dependency_keywords": [
+              "denial of service"
+            ]
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-001",
+        "CR-004",
+        "CR-005",
+        "CR-010"
+      ],
+      "human_review_status": "pending_review",
+      "status": "actionable",
+      "suppressed_by": null,
+      "fingerprint": "f1a6b2698192b798",
+      "scanner_rule_ids": [
+        "PYSEC-2026-1845",
+        "PYSEC-2026-1845"
+      ]
+    },
+    {
+      "id": "CR-007",
+      "title": "Subprocess module imported at scripts/backup_db.py:7",
+      "path": "scripts/backup_db.py",
+      "line_start": 7,
+      "line_end": 7,
+      "code_snippet": "6 import os\n7 import subprocess\n8",
+      "severity": "low",
+      "severity_score": 2.6,
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "category": "CWE-78 OS Command Injection",
+      "family": "subprocess-use",
+      "cwe": [
+        78
+      ],
+      "stride": {
+        "primary": "E",
+        "primary_name": "Elevation of privilege",
+        "secondary": [
+          "T"
+        ],
+        "secondary_names": [
+          "Tampering"
+        ],
+        "reasoning": "A command string is built from data the application controls, so shell metacharacters in that data become part of the command.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B404 at line 7: Consider possible security implications associated with the subprocess module.",
+        "B404 only reports that the subprocess module is imported; the risk lives on the call site, which is reported separately.",
+        "base severity high from CWE-78 (OS Command Injection)",
+        "the rule only reports an import, not a risky call (-4.0): score now 3.8",
+        "validation judged this a likely false positive, so severity is capped at low: 2.6",
+        "starting confidence 0.60",
+        "validation found a false-positive signal (-0.25)"
+      ],
+      "explanation": "Consider possible security implications associated with the subprocess module. Correlated from 1 scanner result(s): bandit:B404.",
+      "impact": "Run arbitrary commands as the web user: read the database, pivot to other services on the host.",
+      "remediation": "Call the program with an argument list and `shell=False`; validate any value that must be interpolated.",
+      "validation": {
+        "decision": "likely_false_positive",
+        "reasons": [
+          "B404 only reports that the subprocess module is imported; the risk lives on the call site, which is reported separately."
+        ],
+        "signals": [
+          {
+            "kind": "import_only",
+            "weight": -2,
+            "detail": "B404 only reports that the subprocess module is imported; the risk lives on the call site, which is reported separately."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "note": "no enclosing function found"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "note": "no enclosing function"
+        },
+        "function": {
+          "name": "",
+          "line": 0,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "script"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B404",
+          "message": "Consider possible security implications associated with the subprocess module.",
+          "line": 7,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "blacklist",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-008",
+        "CR-009"
+      ],
+      "human_review_status": "pending_review",
+      "status": "likely_false_positive",
+      "suppressed_by": null,
+      "fingerprint": "6004fc1b6610f25e",
+      "scanner_rule_ids": [
+        "B404"
+      ]
+    },
+    {
+      "id": "CR-008",
+      "title": "OS command injection in backup()",
+      "path": "scripts/backup_db.py",
+      "line_start": 15,
+      "line_end": 15,
+      "code_snippet": "14     command = \"sqlite3 \" + DB_PATH + \" '.backup \" + destination + \"'\"\n15     return subprocess.run(command, shell=True, check=False)\n16",
+      "severity": "high",
+      "severity_score": 8.6,
+      "confidence": "medium",
+      "confidence_score": 0.6,
+      "category": "CWE-78 OS Command Injection",
+      "family": "command-injection",
+      "cwe": [
+        78
+      ],
+      "stride": {
+        "primary": "E",
+        "primary_name": "Elevation of privilege",
+        "secondary": [
+          "T"
+        ],
+        "secondary_names": [
+          "Tampering"
+        ],
+        "reasoning": "A command string is built from data the application controls, so shell metacharacters in that data become part of the command.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B602 at line 15: subprocess call with shell=True identified, security issue.",
+        "Line 15 builds a shell command string and passes shell=True.",
+        "base severity high from CWE-78 (OS Command Injection)",
+        "shell=True with a built command string (+0.8): score now 8.6",
+        "starting confidence 0.60"
+      ],
+      "explanation": "subprocess call with shell=True identified, security issue. Correlated from 1 scanner result(s): bandit:B602.",
+      "impact": "Run arbitrary commands as the web user: read the database, pivot to other services on the host.",
+      "remediation": "Call the program with an argument list and `shell=False`; validate any value that must be interpolated.",
+      "validation": {
+        "decision": "actionable",
+        "reasons": [
+          "Line 15 builds a shell command string and passes shell=True."
+        ],
+        "signals": [
+          {
+            "kind": "shell_true",
+            "weight": 2,
+            "detail": "Line 15 builds a shell command string and passes shell=True."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "flagged_line": "return subprocess.run(command, shell=True, check=False)",
+          "note": "no request data found reaching the flagged expression in this function"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "params": [],
+          "note": "not a route handler"
+        },
+        "function": {
+          "name": "backup",
+          "line": 12,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "script"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B602",
+          "message": "subprocess call with shell=True identified, security issue.",
+          "line": 15,
+          "scanner_severity": "high",
+          "metadata": {
+            "test_name": "subprocess_popen_with_shell_equals_true",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-007",
+        "CR-009"
+      ],
+      "human_review_status": "pending_review",
+      "status": "actionable",
+      "suppressed_by": null,
+      "fingerprint": "759f0ab681e42bba",
+      "scanner_rule_ids": [
+        "B602"
+      ]
+    },
+    {
+      "id": "CR-009",
+      "title": "Subprocess call in database_version()",
+      "path": "scripts/backup_db.py",
+      "line_start": 20,
+      "line_end": 20,
+      "code_snippet": "19     \"\"\"Report the SQLite CLI version (fixed argument list, no shell).\"\"\"\n20     return subprocess.run([\"sqlite3\", \"--version\"], shell=False, check=True, capture_output=True)",
+      "severity": "low",
+      "severity_score": 2.6,
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "category": "CWE-78 OS Command Injection",
+      "family": "subprocess-use",
+      "cwe": [
+        78
+      ],
+      "stride": {
+        "primary": "E",
+        "primary_name": "Elevation of privilege",
+        "secondary": [
+          "T"
+        ],
+        "secondary_names": [
+          "Tampering"
+        ],
+        "reasoning": "A command string is built from data the application controls, so shell metacharacters in that data become part of the command.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B603 at line 20: subprocess call - check for execution of untrusted input.",
+        "bandit B607 at line 20: Starting a process with a partial executable path",
+        "The call passes a fixed argument list with shell disabled, so no shell metacharacter can be injected.",
+        "base severity high from CWE-78 (OS Command Injection)",
+        "validation found a false-positive signal (-2.5): score now 5.3",
+        "validation judged this a likely false positive, so severity is capped at low: 2.6",
+        "starting confidence 0.60",
+        "validation found a false-positive signal (-0.25)"
+      ],
+      "explanation": "subprocess call - check for execution of untrusted input. Correlated from 2 scanner result(s): bandit:B603, bandit:B607.",
+      "impact": "Run arbitrary commands as the web user: read the database, pivot to other services on the host.",
+      "remediation": "Call the program with an argument list and `shell=False`; validate any value that must be interpolated.",
+      "validation": {
+        "decision": "likely_false_positive",
+        "reasons": [
+          "The call passes a fixed argument list with shell disabled, so no shell metacharacter can be injected."
+        ],
+        "signals": [
+          {
+            "kind": "fixed_argv",
+            "weight": -3,
+            "detail": "The call passes a fixed argument list with shell disabled, so no shell metacharacter can be injected."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "flagged_line": "return subprocess.run([\"sqlite3\", \"--version\"], shell=False, check=True, capture_output=True)",
+          "note": "no request data found reaching the flagged expression in this function"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "params": [],
+          "note": "not a route handler"
+        },
+        "function": {
+          "name": "database_version",
+          "line": 18,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "script"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B603",
+          "message": "subprocess call - check for execution of untrusted input.",
+          "line": 20,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "subprocess_without_shell_equals_true",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html"
+          }
+        },
+        {
+          "scanner": "bandit",
+          "rule_id": "B607",
+          "message": "Starting a process with a partial executable path",
+          "line": 20,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "start_process_with_partial_path",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-007",
+        "CR-008"
+      ],
+      "human_review_status": "pending_review",
+      "status": "likely_false_positive",
+      "suppressed_by": null,
+      "fingerprint": "3a69920b287eb517",
+      "scanner_rule_ids": [
+        "B603",
+        "B607"
+      ]
+    },
+    {
+      "id": "CR-010",
+      "title": "Hard-coded secret in configuration at tests/test_notes.py:10",
+      "path": "tests/test_notes.py",
+      "line_start": 10,
+      "line_end": 10,
+      "code_snippet": "9 \n10 PASSWORD_FOR_TESTS = \"notes-test-password-2026\"\n11",
+      "severity": "low",
+      "severity_score": 2.6,
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "category": "CWE-259 Hard-coded Password",
+      "family": "hardcoded-credentials",
+      "cwe": [
+        259
+      ],
+      "stride": {
+        "primary": "S",
+        "primary_name": "Spoofing",
+        "secondary": [],
+        "secondary_names": [],
+        "reasoning": "A password literal appears in source, so it is shared by everyone with repository access.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B105 at line 10: Possible hardcoded password: 'notes-test-password-2026'",
+        "tests/test_notes.py is a test file; rule B105 fires on test scaffolding, not on production behaviour.",
+        "The literal looks like a test fixture rather than a live credential.",
+        "base severity medium from CWE-259 (Hard-coded Password)",
+        "validation found a false-positive signal (-2.5): score now 2.9",
+        "validation judged this a likely false positive, so severity is capped at low: 2.6",
+        "starting confidence 0.60",
+        "validation found a false-positive signal (-0.25)"
+      ],
+      "explanation": "Possible hardcoded password: 'notes-test-password-2026' Correlated from 1 scanner result(s): bandit:B105.",
+      "impact": "Authenticate as the account the password belongs to, or reuse it against other services.",
+      "remediation": "Remove the literal, load it from configuration, and rotate the credential.",
+      "validation": {
+        "decision": "likely_false_positive",
+        "reasons": [
+          "tests/test_notes.py is a test file; rule B105 fires on test scaffolding, not on production behaviour.",
+          "The literal looks like a test fixture rather than a live credential."
+        ],
+        "signals": [
+          {
+            "kind": "test_fixture",
+            "weight": -3,
+            "detail": "tests/test_notes.py is a test file; rule B105 fires on test scaffolding, not on production behaviour."
+          },
+          {
+            "kind": "fixture_value",
+            "weight": -2,
+            "detail": "The literal looks like a test fixture rather than a live credential."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "note": "no enclosing function found"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "note": "no enclosing function"
+        },
+        "function": {
+          "name": "",
+          "line": 0,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "test"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B105",
+          "message": "Possible hardcoded password: 'notes-test-password-2026'",
+          "line": 10,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "hardcoded_password_string",
+            "scanner_confidence": "medium",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-004",
+        "CR-005",
+        "CR-006",
+        "CR-011",
+        "CR-012",
+        "CR-013"
+      ],
+      "human_review_status": "pending_review",
+      "status": "likely_false_positive",
+      "suppressed_by": null,
+      "fingerprint": "ff05bfccef10b285",
+      "scanner_rule_ids": [
+        "B105"
+      ]
+    }
+  ],
+  "suppressed_findings": [
+    {
+      "id": "CR-011",
+      "title": "`assert` used as a runtime check in test_add_note_requires_login()",
+      "path": "tests/test_notes.py",
+      "line_start": 15,
+      "line_end": 16,
+      "code_snippet": "14     response = client.post(\"/notes\", data={\"note\": \"hello\"}, follow_redirects=False)\n15     assert response.status_code == 302\n16     assert \"/login\" in response.headers[\"Location\"]",
+      "severity": "info",
+      "severity_score": 0.1,
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "category": "CWE-703 Improper Check or Handling of Exceptional Conditions",
+      "family": "assert-use",
+      "cwe": [
+        703
+      ],
+      "stride": {
+        "primary": "R",
+        "primary_name": "Repudiation",
+        "secondary": [],
+        "secondary_names": [],
+        "reasoning": "A check is implemented with `assert`, which is stripped when Python runs with `-O`.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B101 at line 15: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "bandit B101 at line 16: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour.",
+        "`assert` is the normal way to assert in pytest.",
+        "base severity low from CWE-703 (Improper Check or Handling of Exceptional Conditions)",
+        "validation found a false-positive signal (-2.5): score now 0.1",
+        "validation judged this a likely false positive, so severity is capped at low: 0.1",
+        "starting confidence 0.60",
+        "validation found a false-positive signal (-0.25)"
+      ],
+      "explanation": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. Correlated from 2 scanner result(s): bandit:B101, bandit:B101.",
+      "impact": "The check silently disappears in optimised deployments.",
+      "remediation": "Use an explicit `if ...: raise` guard.",
+      "validation": {
+        "decision": "likely_false_positive",
+        "reasons": [
+          "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour.",
+          "`assert` is the normal way to assert in pytest."
+        ],
+        "signals": [
+          {
+            "kind": "test_fixture",
+            "weight": -3,
+            "detail": "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour."
+          },
+          {
+            "kind": "assert_in_test",
+            "weight": -1,
+            "detail": "`assert` is the normal way to assert in pytest."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "flagged_line": "assert response.status_code == 302",
+          "note": "no request data found reaching the flagged expression in this function"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "params": [],
+          "note": "not a route handler"
+        },
+        "function": {
+          "name": "test_add_note_requires_login",
+          "line": 13,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "test"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B101",
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+          "line": 15,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "assert_used",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html"
+          }
+        },
+        {
+          "scanner": "bandit",
+          "rule_id": "B101",
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+          "line": 16,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "assert_used",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-010",
+        "CR-012",
+        "CR-013"
+      ],
+      "human_review_status": "known_false_positive",
+      "status": "suppressed_by_approved_decision",
+      "suppressed_by": {
+        "approved_by": "Demo Reviewer (walkthrough only)",
+        "approved_at": "2026-12-06T19:07:40Z",
+        "reason": "pytest assertions in test files are expected scaffolding, not runtime checks",
+        "scope": "glob",
+        "matched_by": "path glob (tests/*)",
+        "ticket": "",
+        "expires_at": "2027-06-30",
+        "finding_id_at_decision": "CR-013"
+      },
+      "fingerprint": "b19dcae2af688f82",
+      "scanner_rule_ids": [
+        "B101",
+        "B101"
+      ]
+    },
+    {
+      "id": "CR-012",
+      "title": "`assert` used as a runtime check in test_add_note_stores_body()",
+      "path": "tests/test_notes.py",
+      "line_start": 22,
+      "line_end": 23,
+      "code_snippet": "21     rows = cyberrange.db().execute(\"SELECT body FROM notes\").fetchall()\n22     assert rows, \"expected at least one note row\"\n23     assert rows[0][\"body\"] == \"my private note\"",
+      "severity": "info",
+      "severity_score": 0.1,
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "category": "CWE-703 Improper Check or Handling of Exceptional Conditions",
+      "family": "assert-use",
+      "cwe": [
+        703
+      ],
+      "stride": {
+        "primary": "R",
+        "primary_name": "Repudiation",
+        "secondary": [],
+        "secondary_names": [],
+        "reasoning": "A check is implemented with `assert`, which is stripped when Python runs with `-O`.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B101 at line 22: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "bandit B101 at line 23: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour.",
+        "`assert` is the normal way to assert in pytest.",
+        "base severity low from CWE-703 (Improper Check or Handling of Exceptional Conditions)",
+        "validation found a false-positive signal (-2.5): score now 0.1",
+        "validation judged this a likely false positive, so severity is capped at low: 0.1",
+        "starting confidence 0.60",
+        "validation found a false-positive signal (-0.25)"
+      ],
+      "explanation": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. Correlated from 2 scanner result(s): bandit:B101, bandit:B101.",
+      "impact": "The check silently disappears in optimised deployments.",
+      "remediation": "Use an explicit `if ...: raise` guard.",
+      "validation": {
+        "decision": "likely_false_positive",
+        "reasons": [
+          "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour.",
+          "`assert` is the normal way to assert in pytest."
+        ],
+        "signals": [
+          {
+            "kind": "test_fixture",
+            "weight": -3,
+            "detail": "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour."
+          },
+          {
+            "kind": "assert_in_test",
+            "weight": -1,
+            "detail": "`assert` is the normal way to assert in pytest."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "flagged_line": "assert rows, \"expected at least one note row\"",
+          "note": "no request data found reaching the flagged expression in this function"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "params": [],
+          "note": "not a route handler"
+        },
+        "function": {
+          "name": "test_add_note_stores_body",
+          "line": 19,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "test"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B101",
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+          "line": 22,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "assert_used",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html"
+          }
+        },
+        {
+          "scanner": "bandit",
+          "rule_id": "B101",
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+          "line": 23,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "assert_used",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-010",
+        "CR-011",
+        "CR-013"
+      ],
+      "human_review_status": "known_false_positive",
+      "status": "suppressed_by_approved_decision",
+      "suppressed_by": {
+        "approved_by": "Demo Reviewer (walkthrough only)",
+        "approved_at": "2026-12-06T19:07:40Z",
+        "reason": "pytest assertions in test files are expected scaffolding, not runtime checks",
+        "scope": "glob",
+        "matched_by": "path glob (tests/*)",
+        "ticket": "",
+        "expires_at": "2027-06-30",
+        "finding_id_at_decision": "CR-013"
+      },
+      "fingerprint": "101900c9caf600da",
+      "scanner_rule_ids": [
+        "B101",
+        "B101"
+      ]
+    },
+    {
+      "id": "CR-013",
+      "title": "`assert` used as a runtime check in test_login_with_test_password()",
+      "path": "tests/test_notes.py",
+      "line_start": 30,
+      "line_end": 30,
+      "code_snippet": "29     )\n30     assert response.status_code == 302",
+      "severity": "info",
+      "severity_score": 0.1,
+      "confidence": "low",
+      "confidence_score": 0.35,
+      "category": "CWE-703 Improper Check or Handling of Exceptional Conditions",
+      "family": "assert-use",
+      "cwe": [
+        703
+      ],
+      "stride": {
+        "primary": "R",
+        "primary_name": "Repudiation",
+        "secondary": [],
+        "secondary_names": [],
+        "reasoning": "A check is implemented with `assert`, which is stripped when Python runs with `-O`.",
+        "confidence": "medium",
+        "mapped": true
+      },
+      "evidence": [
+        "bandit B101 at line 30: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+        "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour.",
+        "`assert` is the normal way to assert in pytest.",
+        "base severity low from CWE-703 (Improper Check or Handling of Exceptional Conditions)",
+        "validation found a false-positive signal (-2.5): score now 0.1",
+        "validation judged this a likely false positive, so severity is capped at low: 0.1",
+        "starting confidence 0.60",
+        "validation found a false-positive signal (-0.25)"
+      ],
+      "explanation": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. Correlated from 1 scanner result(s): bandit:B101.",
+      "impact": "The check silently disappears in optimised deployments.",
+      "remediation": "Use an explicit `if ...: raise` guard.",
+      "validation": {
+        "decision": "likely_false_positive",
+        "reasons": [
+          "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour.",
+          "`assert` is the normal way to assert in pytest."
+        ],
+        "signals": [
+          {
+            "kind": "test_fixture",
+            "weight": -3,
+            "detail": "tests/test_notes.py is a test file; rule B101 fires on test scaffolding, not on production behaviour."
+          },
+          {
+            "kind": "assert_in_test",
+            "weight": -1,
+            "detail": "`assert` is the normal way to assert in pytest."
+          }
+        ],
+        "taint": {
+          "confirmed": false,
+          "sources": [],
+          "path": [],
+          "flagged_line": "assert response.status_code == 302",
+          "note": "no request data found reaching the flagged expression in this function"
+        },
+        "authorization": {
+          "is_route": false,
+          "decorators": [],
+          "route": "",
+          "params": [],
+          "note": "not a route handler"
+        },
+        "function": {
+          "name": "test_login_with_test_password",
+          "line": 26,
+          "decorators": [],
+          "route": ""
+        },
+        "file_kind": "test"
+      },
+      "sources": [
+        {
+          "scanner": "bandit",
+          "rule_id": "B101",
+          "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+          "line": 30,
+          "scanner_severity": "low",
+          "metadata": {
+            "test_name": "assert_used",
+            "scanner_confidence": "high",
+            "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html"
+          }
+        }
+      ],
+      "related_findings": [
+        "CR-010",
+        "CR-011",
+        "CR-012"
+      ],
+      "human_review_status": "known_false_positive",
+      "status": "suppressed_by_approved_decision",
+      "suppressed_by": {
+        "approved_by": "Demo Reviewer (walkthrough only)",
+        "approved_at": "2026-12-06T19:07:40Z",
+        "reason": "pytest assertions in test files are expected scaffolding, not runtime checks",
+        "scope": "glob",
+        "matched_by": "path glob (tests/*)",
+        "ticket": "",
+        "expires_at": "2027-06-30",
+        "finding_id_at_decision": "CR-013"
+      },
+      "fingerprint": "fa7b33cbd7be6aee",
+      "scanner_rule_ids": [
+        "B101"
+      ]
+    }
+  ],
+  "safety": {
+    "repo_tree_unchanged": true,
+    "changes_detected": [],
+    "guarantee": "Every file in the working tree was hashed before and after the review; the agent has no code path that writes inside the repository, git access is restricted to read-only subcommands, and reports can only be written to the configured output directory.",
+    "git_access": "read-only subcommands only (diff, show, log, rev-parse, merge-base, status, ...)",
+    "writes": "report files only, under /downloads/ssd-part5/security_reports/run3-semgrep-unavailable"
+  },
+  "human_review": {
+    "required": true,
+    "status": "awaiting_human_review",
+    "note": "Every finding above is pending review. The agent does not modify, commit, or merge code, and does not decide that a finding is a false positive without an approved ledger entry.",
+    "sign_off": {
+      "reviewer": "",
+      "date": "",
+      "decision": ""
+    }
+  }
+}
